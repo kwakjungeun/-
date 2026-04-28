@@ -63,7 +63,7 @@ export const INITIAL_DATA: PortfolioData = {
       role: "Product Design",
       tags: ["Mobility", "Platform"],
       images: [
-        "https://images.unsplash.com/photo-1449965042220-43891461975e?q=80&w=2070&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1549490159-8664402b11ac?q=80&w=2070&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop"
       ],
       category: "ux-ui",

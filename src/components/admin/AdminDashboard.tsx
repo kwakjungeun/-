@@ -245,6 +245,15 @@ export default function AdminDashboard({ data, onUpdate, onExit }: AdminDashboar
                              />
                           </div>
                           <div className="space-y-2">
+                             <label className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">Project Date (Period)</label>
+                             <input 
+                                value={project.details.period}
+                                onChange={(e) => updateProjectDetailField(project.id, 'period', e.target.value)}
+                                className="w-full p-2 bg-brand-bg border border-brand-border rounded text-sm outline-none focus:border-brand-ink"
+                                placeholder="e.g. 2024"
+                             />
+                          </div>
+                          <div className="space-y-2">
                              <label className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">Description (Internal)</label>
                              <input 
                                 value={project.description}
