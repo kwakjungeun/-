@@ -6,6 +6,21 @@ interface AboutProps {
   data: AboutData;
 }
 
+const formatEducationPeriod = (start: string, end: string) => {
+  const format = (value: string) => {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    return `${year}.${month}`;
+  };
+  const formattedStart = format(start);
+  const formattedEnd = format(end);
+  if (formattedStart && formattedEnd) return `${formattedStart} - ${formattedEnd}`;
+  return formattedStart || formattedEnd;
+};
+
 export default function About({ data }: AboutProps) {
   return (
     <div className="max-w-7xl mx-auto px-6 py-32">
@@ -57,6 +72,23 @@ export default function About({ data }: AboutProps) {
           </div>
 
           <div className="space-y-24 pt-20 border-t border-brand-border">
+            {data.education && data.education.length > 0 && (
+              <section>
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-muted mb-12">Education</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+                  {data.education.map((edu, idx) => (
+                    <div key={idx} className="group">
+                      <p className="text-[11px] font-mono whitespace-pre text-brand-muted mb-2">
+                        {formatEducationPeriod(edu.startDate, edu.endDate)}
+                      </p>
+                      <h5 className="text-xl font-display font-medium tracking-tight mb-1 uppercase">{edu.school}</h5>
+                      <p className="text-sm text-brand-accent uppercase tracking-widest font-bold">{edu.department}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {data.workExperience && data.workExperience.length > 0 && (
               <section>
                 <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-muted mb-12">Work Experience</h4>
