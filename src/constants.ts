@@ -2,8 +2,8 @@ import { PortfolioData } from './types';
 
 export const INITIAL_DATA: PortfolioData = {
   name: "KWAK JUNGEUN",
-  jobTitle: "Multidisciplinary Designer",
-  oneLiner: "빠르게 이해하고,\n브랜드와 사용자의 접점을 설계합니다.",
+  jobTitle: "Designer",
+  oneLiner: "경험을 레이어링하여 완성도 높은 결과를 만드는\n디자이너 곽정은입니다.",
   heroImageUrl: "https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=2029&auto=format&fit=crop",
   projects: [
     {
