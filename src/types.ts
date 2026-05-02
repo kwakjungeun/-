@@ -27,6 +27,13 @@ export interface ExperienceItem {
   description: string;
 }
 
+export interface EducationItem {
+  school: string;
+  department: string;
+  startDate: string;
+  endDate: string;
+}
+
 export interface AboutData {
   intro: string;
   imageUrl?: string;
@@ -37,6 +44,7 @@ export interface AboutData {
   }[];
   workExperience: ExperienceItem[];
   otherExperience: ExperienceItem[];
+  education: EducationItem[];
   skills: string[];
 }
 

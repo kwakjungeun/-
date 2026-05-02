@@ -568,6 +568,92 @@ export default function AdminDashboard({ data, onUpdate, onExit }: AdminDashboar
 
                   <div className="grid gap-4 pt-8 border-t border-brand-border">
                     <div className="flex justify-between items-center">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">Education</label>
+                      <button
+                        onClick={() => {
+                          const newEdu = { school: "School Name", department: "Department", startDate: "", endDate: "" };
+                          onUpdate({ ...data, about: { ...data.about, education: [...(data.about.education || []), newEdu] } });
+                        }}
+                        className="text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 hover:text-brand-accent"
+                      >
+                        <Plus size={12} /> Add Education
+                      </button>
+                    </div>
+                    <div className="space-y-4">
+                      {(data.about.education || []).map((edu, idx) => (
+                        <div key={idx} className="p-4 border border-brand-border rounded relative group">
+                          <button
+                            onClick={() => {
+                              const newEduArr = (data.about.education || []).filter((_, i) => i !== idx);
+                              onUpdate({ ...data, about: { ...data.about, education: newEduArr } });
+                            }}
+                            className="absolute top-2 right-2 p-1 text-brand-muted hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                          >
+                            <Trash2 size={12} />
+                          </button>
+                          <div className="grid grid-cols-2 gap-4 mb-4">
+                            <div className="space-y-1">
+                              <label className="text-[9px] font-bold uppercase tracking-widest text-brand-muted">School</label>
+                              <input
+                                value={edu.school}
+                                onChange={(e) => {
+                                  const newEduArr = [...(data.about.education || [])];
+                                  newEduArr[idx] = { ...newEduArr[idx], school: e.target.value };
+                                  onUpdate({ ...data, about: { ...data.about, education: newEduArr } });
+                                }}
+                                className="bg-transparent border-b border-brand-border pb-1 text-sm focus:outline-none focus:border-brand-ink uppercase font-bold w-full"
+                                placeholder="School Name"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <label className="text-[9px] font-bold uppercase tracking-widest text-brand-muted">Department</label>
+                              <input
+                                value={edu.department}
+                                onChange={(e) => {
+                                  const newEduArr = [...(data.about.education || [])];
+                                  newEduArr[idx] = { ...newEduArr[idx], department: e.target.value };
+                                  onUpdate({ ...data, about: { ...data.about, education: newEduArr } });
+                                }}
+                                className="bg-transparent border-b border-brand-border pb-1 text-sm focus:outline-none focus:border-brand-ink w-full"
+                                placeholder="Department"
+                              />
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-1">
+                              <label className="text-[9px] font-bold uppercase tracking-widest text-brand-muted">Start Date</label>
+                              <input
+                                type="date"
+                                value={edu.startDate}
+                                onChange={(e) => {
+                                  const newEduArr = [...(data.about.education || [])];
+                                  newEduArr[idx] = { ...newEduArr[idx], startDate: e.target.value };
+                                  onUpdate({ ...data, about: { ...data.about, education: newEduArr } });
+                                }}
+                                className="bg-brand-bg border border-brand-border rounded p-2 text-xs focus:outline-none focus:border-brand-ink w-full"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <label className="text-[9px] font-bold uppercase tracking-widest text-brand-muted">End Date</label>
+                              <input
+                                type="date"
+                                value={edu.endDate}
+                                onChange={(e) => {
+                                  const newEduArr = [...(data.about.education || [])];
+                                  newEduArr[idx] = { ...newEduArr[idx], endDate: e.target.value };
+                                  onUpdate({ ...data, about: { ...data.about, education: newEduArr } });
+                                }}
+                                className="bg-brand-bg border border-brand-border rounded p-2 text-xs focus:outline-none focus:border-brand-ink w-full"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4 pt-8 border-t border-brand-border">
+                    <div className="flex justify-between items-center">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">Expertise / Skills</label>
                       <button 
                         onClick={() => {

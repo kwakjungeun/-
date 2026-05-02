@@ -183,6 +183,14 @@ export const INITIAL_DATA: PortfolioData = {
         description: "디자인 트렌드와 미래 기술에 대한 강연 진행."
       }
     ],
+    education: [
+      {
+        school: "Hongik University",
+        department: "Visual Communication Design",
+        startDate: "2017-03-01",
+        endDate: "2021-02-28"
+      }
+    ],
     skills: ["Figma", "Adobe CC", "React", "Tailwind CSS", "Motion", "Prototyping"]
   },
   contact: {
